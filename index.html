@@ -111,7 +111,7 @@
       font: 400 17px/1.6 "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     }
     h1, h2, h3, p, ul, dl, dd, figure, fieldset { margin: 0; }
-    h1 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -.01em; }
+    h1 { letter-spacing: -.01em; }
     h2 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; }
     h3 { font-size: 20px; line-height: 1.4; }
     h1, h2, h3, strong { font-weight: 600; }
@@ -227,7 +227,7 @@
     .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
     .brand img { width: 140px; }
     .brand .mono { color: var(--ink-2); }
-    .nav, .header-actions { display: flex; align-items: center; gap: 18px; }
+    .nav, .header-actions { display: flex; align-items: center; gap: 14px; }
     .nav a, .header-phone {
       color: var(--ink-2);
       font-size: 15px;
@@ -238,6 +238,29 @@
     .header-phone { font-weight: 600; color: var(--ink); }
     .header-phone svg { display: none; width: 21px; height: 21px; }
     .header-actions .btn { min-height: 44px; }
+    .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .messenger-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .messenger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink-2);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 150ms, color 150ms;
+    }
+    .messenger:hover { border-color: var(--blue); color: var(--blue); }
+    .messenger .icon { flex: 0 0 20px; }
+    .dark .messenger { border-color: rgba(255, 255, 255, .3); color: var(--paper); }
+    .dark .messenger:hover { border-color: var(--cyan); color: var(--cyan); }
+    .header-messengers { display: flex; gap: 8px; }
+    .header-messengers .messenger { width: 40px; min-height: 40px; padding: 0; }
 
     /* Продукт и параметры */
     .hero {
@@ -265,9 +288,11 @@
       column-gap: 48px;
       align-items: end;
     }
-    .hero-kicker { color: var(--cyan); margin-bottom: 16px; }
-    .hero-kicker span { display: inline-block; }
-    .hero-lead { margin-top: 20px; font-size: 18px; }
+    .hero-eyebrow { color: var(--cyan); margin-bottom: 16px; font-size: 13px; }
+    .h1-top { display: block; font-size: clamp(34px, 3.8vw, 54px); line-height: 1.08; }
+    .h1-sub { display: block; margin-top: 14px; font-size: clamp(22px, 2vw, 30px); line-height: 1.25; font-weight: 500; color: #BFE3F4; text-transform: none; }
+    .h1-sub::first-letter { text-transform: uppercase; }
+    .hero-lead { margin-top: 20px; font-size: 17px; }
     .hero .actions { margin-top: 24px; }
     .hero-visual {
       grid-column: 2;
@@ -318,10 +343,10 @@
       hyphens: none;
       overflow-wrap: normal;
     }
-    .key-grid { display: grid; grid-template-columns: repeat(4, minmax(min-content, 1fr)); background: var(--paper); }
-    .key-cell { position: relative; padding: 22px 16px 22px 68px; }
+    .key-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; background: var(--paper); border-radius: 20px; }
+    .key-cell { position: relative; padding: 28px; }
     .key-cell + .key-cell { border-left: 1px solid var(--line); }
-    .key-icon, .support-icon {
+    .key-icon, .support-icon, .fact-icon {
       display: grid;
       place-items: center;
       width: 40px;
@@ -330,14 +355,12 @@
       background: var(--tint);
       color: var(--blue);
     }
-    .key-icon {
-      position: absolute;
-      top: 50%;
-      left: 16px;
-      transform: translateY(-50%);
-    }
-    .key-grid dt, .facts dt { margin-bottom: 6px; color: var(--ink-2); }
-    .key-grid dd { font-size: 22px; font-weight: 600; line-height: 1.25; }
+    .key-icon { flex: 0 0 40px; }
+    .key-cell dt { display: flex; align-items: center; gap: 12px; color: var(--ink-3); }
+    .key-cell dd { margin-top: 16px; }
+    .key-value { display: block; font-size: 28px; line-height: 1.1; }
+    .key-value.compact { font-size: 22px; }
+    .key-note { display: block; margin-top: 6px; color: var(--ink-2); font-size: 14px; line-height: 1.4; }
 
     /* Описание и применения */
     .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; }
@@ -409,7 +432,23 @@
       background: linear-gradient(rgba(6, 29, 51, .92), rgba(6, 29, 51, .92)), url(img/hero-plant.webp) center/cover;
     }
     .order-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
-    .order-copy p { margin-top: 14px; }
+    .order-lead { margin-top: 14px; color: rgba(255, 255, 255, .82); font-size: 18px; line-height: 1.5; }
+    .order-steps { position: relative; list-style: none; margin: 20px 0 4px; padding: 0; display: grid; gap: 12px; font-size: 16px; }
+    .order-steps::before { content: ""; position: absolute; inset: 14px auto 14px 13px; width: 1px; background: rgba(140, 224, 240, .45); }
+    .order-steps li { display: flex; align-items: center; gap: 12px; }
+    .step-number {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: 0 0 28px;
+      height: 28px;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      background: var(--navy-900);
+      color: var(--cyan);
+      font: 500 12px/1 var(--mono);
+    }
+    .order-hours { margin-top: 8px; color: rgba(255, 255, 255, .6); }
     .order-phone, .contact-phone {
       display: inline-block;
       margin-top: 12px;
@@ -483,14 +522,19 @@
     .about-copy p + p { margin-top: 8px; }
     .facts {
       display: grid;
-      grid-template-columns: .8fr 1.1fr 1.4fr 1fr;
-      gap: 12px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+      padding: 0;
+      list-style: none;
     }
-    .facts dd { font-size: 17px; font-weight: 600; line-height: 1.35; }
+    .fact { padding: 24px; border-radius: 20px; background: var(--bg); }
+    .fact-icon { margin-bottom: 12px; background: var(--paper); }
+    .fact strong { display: block; margin-bottom: 4px; font-size: 22px; line-height: 1.25; }
+    .fact p { color: var(--ink-2); }
     .contacts { align-self: start; background: var(--tint); }
+    .contacts .messenger { border-color: #A9BBCB; }
+    .contacts .messenger:hover { border-color: var(--blue); }
     .contacts .btn-quiet:hover { background: var(--line); }
     .contacts .mono { color: var(--ink-2); }
     .contacts address { margin-top: 8px; color: var(--ink-2); font-style: normal; }
@@ -503,6 +547,7 @@
     .footer a:hover { color: var(--cyan); text-decoration: underline; }
     .footer img { width: 140px; filter: brightness(0) invert(1); }
     .ft-col { display: grid; justify-items: start; align-content: start; gap: 5px; }
+    .ft-messengers { display: flex; flex-wrap: wrap; gap: 12px; }
     .ft-h { margin-bottom: 3px; color: var(--cyan); }
     .ft-low {
       display: flex;
@@ -519,19 +564,22 @@
       .use-card img { transition: transform 300ms; }
       .use-card:hover img { transform: scale(1.03); }
     }
-    @media (max-width: 1140px) {
+    @media (max-width: 1250px) {
       .brand { flex-direction: column; align-items: flex-start; gap: 2px; }
       .nav, .header-actions { gap: 12px; }
-      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
     }
-    @media (width < 1080px) {
-      .key-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (width < 1100px) {
+      .header-messengers { display: none; }
+    }
+    @media (max-width: 1100px) {
+      .key-grid, .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .key-cell:nth-child(odd) { border-left: 0; }
       .key-cell:nth-child(n + 3) { border-top: 1px solid var(--line); }
     }
     @media (max-width: 1000px) {
       .header-inner { gap: 12px; }
       .nav, .header-actions { gap: 8px; }
+      .brand .mono { max-width: 140px; }
       .header-actions .btn { padding-inline: 24px; }
       .spec-grid { grid-template-columns: minmax(0, 1fr); }
       .spec-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -553,6 +601,12 @@
       .support { padding: 20px; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
+    @media (width < 768px) {
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .fact { padding: 18px 16px; }
+      .fact strong { font-size: 19px; }
+      .fact p { font-size: 14px; }
+    }
     @media (width < 760px) {
       :root { --gutter: 20px; --section-pad: 56px; --radius: 16px; }
       html { scroll-padding-bottom: 76px; }
@@ -565,9 +619,6 @@
       .hero-visual { display: block; grid-area: auto; width: 100%; }
       .pack-mark .mono { font-size: 11px; letter-spacing: .02em; }
       .pack-mark strong { font-size: 16px; }
-      .key-cell { padding: 14px 12px 14px 50px; }
-      .key-icon { left: 10px; width: 32px; height: 32px; }
-      .key-grid dd { font-size: 17px; }
       .product-photo { max-height: none; aspect-ratio: 16 / 10; }
       .support { margin-top: 24px; padding: 16px; }
       .use-grid { gap: 16px; }
@@ -611,37 +662,39 @@
     }
     @media (width < 560px) {
       .key-grid { grid-template-columns: minmax(0, 1fr); }
-      .key-cell {
-        display: grid;
-        grid-template-columns: 112px minmax(0, 1fr);
-        align-items: baseline;
-        column-gap: 8px;
-      }
+      .key-cell { padding: 16px 12px 16px 64px; }
       .key-cell + .key-cell { border-top: 1px solid var(--line); border-left: 0; }
-      .key-grid dt { margin-bottom: 0; }
+      .key-icon { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); }
+      .key-cell dd { margin-top: 4px; }
+      .key-value { font-size: 22px; }
+      .key-note { font-size: 13px; }
     }
     @media (max-width: 480px) {
       .header-inner, .header-actions { gap: 8px; }
       .brand img { width: 110px; }
-      .brand .mono { font-size: 10px; letter-spacing: .04em; line-height: 1.1; }
+      .brand .mono { max-width: 110px; font-size: 10px; letter-spacing: .04em; line-height: 1.1; }
       .header-actions .btn { padding-inline: 10px; }
       .od-two, .footer-grid { grid-template-columns: minmax(0, 1fr); }
       .spec-side > *, .od-card, .contacts { padding: 16px; }
       .od-send .btn, .contacts .btn { width: 100%; }
     }
     @media (width < 420px) {
-      .hero h1 { font-size: 30px; line-height: 1.15; }
-      .hero-lead { font-size: 16px; }
-      .key-cell { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+      .h1-top { font-size: 30px; }
+      .h1-sub { font-size: 20px; }
       .support .btn { padding-inline: 14px; }
     }
     @media (max-width: 360px) {
-      .brand .mono { max-width: 110px; }
+      .header-inner { width: calc(100% - 32px); }
+      .header-inner, .header-actions { gap: 6px; }
+      .brand img, .brand .mono { width: 90px; }
+      .brand .mono { letter-spacing: 0; }
+      .header-actions .btn { padding-inline: 12px; font-size: 14px; white-space: nowrap; }
+      .brand .mono { display: none; }
       .support .btn { padding-inline: 8px; gap: 6px; }
       .mobile-bar .btn { padding-inline: 4px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn, .od-pills label { transition: none; }
+      .btn, .messenger, .od-pills label { transition: none; }
     }
   </style>
   <script type="application/ld+json">
@@ -661,7 +714,8 @@
       "streetAddress": "ул. Красноармейская, д. 15, литер А, офис 22",
       "addressCountry": "RU"
     },
-    "logo": "https://andrewmironov13.github.io/kaspur-3000-v3/img/logo-caspol.svg"
+    "logo": "https://andrewmironov13.github.io/kaspur-3000-v3/img/logo-caspol.svg",
+    "sameAs": ["https://t.me/+79503470196", "https://web.max.ru/151605660"]
   }
   </script>
   <script type="application/ld+json">
@@ -684,6 +738,10 @@
   </script>
 </head>
 <body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-telegram" viewBox="0 0 24 24"><path d="m3 10 18-7-5 18-5-6-4 3v-6l14-9M7 12l4 3"/></symbol>
+    <symbol id="icon-max" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Zm2 9V8l4 4 4-4v5"/></symbol>
+  </svg>
   <a class="skip" href="#top">К&nbsp;содержанию</a>
   <header class="header">
     <div class="wrap header-inner">
@@ -702,7 +760,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
           <span>+7&nbsp;950&nbsp;347-01-96</span>
         </a>
-        <a class="btn" href="#order">Связаться</a>
+        <div class="header-messengers">
+          <a class="messenger" href="https://t.me/+79503470196" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"/></svg></a>
+          <a class="messenger" href="https://web.max.ru/151605660" target="_blank" rel="noopener" aria-label="Написать в MAX"><svg class="icon" aria-hidden="true"><use href="#icon-max"/></svg></a>
+        </div>
+        <a class="btn" href="#order" data-want="drum">Запросить цену</a>
       </div>
     </div>
   </header>
@@ -711,12 +773,15 @@
     <section class="section hero dark" id="top" aria-labelledby="top-h" tabindex="-1">
       <div class="wrap hero-grid">
         <div>
-          <p class="mono hero-kicker"><span>КАСПУР 3000 БАЗИС</span> · Сырьё для промышленного производства</p>
-          <h1 id="top-h"><span class="sr">КАСПУР 3000 БАЗИС — </span>Полиуретановая основа для производства герметиков, мастик и&nbsp;клеёв</h1>
+          <p class="mono hero-eyebrow">КАСПУР 3000 БАЗИС</p>
+          <h1 id="top-h">
+            <span class="h1-top">Сырьё для промышленного производства</span>
+            <span class="h1-sub"><span class="sr">КАСПУР 3000 БАЗИС — </span>полиуретановая основа для&nbsp;герметиков, мастик и&nbsp;клеёв</span>
+          </h1>
           <p class="hero-lead dark-copy">Ароматический полиуретановый преполимер на основе MDI — 80%-ный концентрат в инертном пластификаторе для однокомпонентных влагоотверждаемых систем</p>
           <div class="actions">
             <a class="btn btn-arrow" href="#order" data-want="drum"><span>Запросить цену и TDS</span><span class="btn-arrow-icon" aria-hidden="true">→</span></a>
-            <a class="btn btn-quiet" href="docs/kaspur-3000-bazis-tds.pdf" download>Скачать TDS (PDF)</a>
+            <a class="btn btn-quiet" href="#order" data-want="sample">Получить образец</a>
           </div>
         </div>
         <figure class="hero-visual">
@@ -738,19 +803,19 @@
         <dl class="key-grid card">
           <div class="key-cell">
             <dt class="mono"><span class="key-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3c-3 4-6 7.3-6 10.5a6 6 0 0 0 12 0C18 10.3 15 7 12 3Z M9 15a3 3 0 0 0 3 2.5"/></svg></span>Концентрация</dt>
-            <dd>80 %</dd>
+            <dd><strong class="key-value">80 %</strong><span class="key-note">в инертном пластификаторе</span></dd>
           </div>
           <div class="key-cell">
             <dt class="mono"><span class="key-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><circle cx="12" cy="12" r="4"/></svg></span>Изоцианат</dt>
-            <dd>MDI, ароматический</dd>
+            <dd><strong class="key-value">MDI</strong><span class="key-note">ароматический</span></dd>
           </div>
           <div class="key-cell">
             <dt class="mono"><span class="key-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="6.5" ry="3"/><path d="M5.5 6v12c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3V6m-13 6c0 1.7 2.9 3 6.5 3s6.5-1.3 6.5-3"/></svg></span>Системы</dt>
-            <dd>Однокомпонентные влагоотверждаемые</dd>
+            <dd><strong class="key-value">1К</strong><span class="key-note">однокомпонентные влагоотверждаемые</span></dd>
           </div>
           <div class="key-cell">
             <dt class="mono"><span class="key-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18m0-7c-2-2-4.5-3-7-3v4c2.5 0 5 1 7 3m0-4c2-2 4.5-3 7-3v4c-2.5 0-5 1-7 3"/></svg></span>Переработка</dt>
-            <dd>Стандартные вакуумные смесители</dd>
+            <dd><strong class="key-value compact">Вакуум-смесители</strong><span class="key-note">стандартное оборудование</span></dd>
           </div>
         </dl>
       </div>
@@ -794,14 +859,14 @@
             </div>
           </article>
           <article class="card use-card">
-            <div class="use-image"><img src="img/use-mastics.webp" alt="Нанесение жидкой гидроизоляционной мастики шпателем на бетон" width="800" height="600" loading="lazy" decoding="async"></div>
+            <div class="use-image"><img src="img/use-mastics.webp" alt="Рабочий распределяет жидкую серую мастику резиновой раклей по бетонной кровле" width="800" height="600" loading="lazy" decoding="async"></div>
             <div class="use-title">
               <p class="mono" aria-hidden="true">02</p>
               <h3>Строительные мастики</h3>
             </div>
           </article>
           <article class="card use-card">
-            <div class="use-image"><img src="img/use-adhesives.webp" alt="Дозатор наносит полиуретановый клей на сэндвич-панель на производственной линии" width="800" height="600" loading="lazy" decoding="async"></div>
+            <div class="use-image"><img src="img/use-adhesives.webp" alt="Рабочий наносит валик светлого полиуретанового клея из картриджного пистолета на сэндвич-панель" width="800" height="600" loading="lazy" decoding="async"></div>
             <div class="use-title">
               <p class="mono" aria-hidden="true">03</p>
               <h3>Полиуретановые клеи</h3>
@@ -879,12 +944,66 @@
       </div>
     </section>
 
+    <section class="section" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <div class="split">
+          <div class="about-copy">
+            <h2 id="about-h">О компании CASPOL</h2>
+            <p>Российский производитель полиуретановых систем, клеёв и&nbsp;материалов для промышленности и&nbsp;строительства</p>
+            <p>Разрабатываем и&nbsp;выпускаем материалы, которые помогают повышать эффективность производства наших клиентов.</p>
+          </div>
+          <div class="contacts card">
+            <p class="mono">Отдел клеёв</p>
+            <a class="contact-phone" href="tel:+79503470196">+7&nbsp;950&nbsp;347-01-96</a>
+            <address>606002, Нижегородская обл., г.&nbsp;Дзержинск, ул.&nbsp;Красноармейская, д.&nbsp;15, литер&nbsp;А, офис&nbsp;22</address>
+            <a href="mailto:info@caspol.ru">info@caspol.ru</a>
+            <div class="actions">
+              <a class="btn" href="tel:+79503470196">Позвонить</a>
+              <a class="btn btn-quiet" href="docs/kaspur-3000-bazis-tds.pdf" download>Скачать TDS</a>
+            </div>
+            <div class="messenger-links">
+              <a class="messenger" href="https://t.me/+79503470196" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"/></svg>Telegram</a>
+              <a class="messenger" href="https://web.max.ru/151605660" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-max"/></svg>MAX</a>
+            </div>
+          </div>
+        </div>
+        <ul class="facts" role="list">
+          <li class="fact">
+            <span class="fact-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/></svg></span>
+            <strong>2019</strong><p class="small">год основания</p>
+          </li>
+          <li class="fact">
+            <span class="fact-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20V9l6 3V9l6 3 1-8h4l1 16H3Zm4-4h1m4 0h1m4 0h1"/></svg></span>
+            <strong>Дзержинск</strong><p class="small">собственное производство</p>
+          </li>
+          <li class="fact">
+            <span class="fact-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3m-6 12h8"/></svg></span>
+            <strong>Технолог</strong><p class="small">поможет с подбором и внедрением</p>
+          </li>
+          <li class="fact">
+            <span class="fact-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M5 18H3V6h11v12H9m5-9h4l3 4v5h-2m-5 0h1m-1-5h7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+            <strong>Россия и СНГ</strong><p class="small">поставки</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section dark" id="order" aria-labelledby="order-h">
       <div class="wrap order-grid">
         <div class="order-copy">
           <h2 id="order-h">Запросить цену и TDS</h2>
-          <p class="dark-copy">Ответим в рабочее время, при необходимости подключим технолога</p>
+          <p class="order-lead">Оставьте контакты — менеджер свяжется с вами в ближайшее рабочее время, рассчитает цену под ваш объём и пришлёт TDS. Если нужен образец или помощь с рецептурой — подключим технолога</p>
+          <ol class="order-steps" role="list">
+            <li><span class="step-number" aria-hidden="true">1</span>Заявка — 1 минута</li>
+            <li><span class="step-number" aria-hidden="true">2</span>Звонок менеджера</li>
+            <li><span class="step-number" aria-hidden="true">3</span>Цена, TDS и образец</li>
+          </ol>
           <a class="order-phone" href="tel:+79503470196">+7&nbsp;950&nbsp;347-01-96</a>
+          <div class="messenger-links">
+            <a class="messenger" href="https://t.me/+79503470196" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-telegram"/></svg>Telegram</a>
+            <a class="messenger" href="https://web.max.ru/151605660" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-max"/></svg>MAX</a>
+          </div>
+          <p class="order-hours small">Пн–Чт 8:00–17:00, Пт 8:00–16:00</p>
         </div>
         <div class="od-card card">
           <form class="od-form" id="od-form" method="post" action="https://formsubmit.co/ajax/info@caspol.ru">
@@ -936,32 +1055,6 @@
         </div>
       </div>
     </section>
-
-    <section class="section" id="about" aria-labelledby="about-h">
-      <div class="wrap split">
-        <div class="about-copy">
-          <h2 id="about-h">О компании CASPOL</h2>
-          <p>Российский производитель полиуретановых систем, клеёв и&nbsp;материалов для промышленности и&nbsp;строительства</p>
-          <p>Разрабатываем и&nbsp;выпускаем материалы, которые помогают повышать эффективность производства наших клиентов.</p>
-          <dl class="facts">
-            <div><dt class="mono">Основана</dt><dd>2019</dd></div>
-            <div><dt class="mono">Производство</dt><dd>Собственное, Дзержинск</dd></div>
-            <div><dt class="mono">Поддержка</dt><dd>Технолог при подборе и внедрении</dd></div>
-            <div><dt class="mono">Поставки</dt><dd>По России и СНГ</dd></div>
-          </dl>
-        </div>
-        <div class="contacts card">
-          <p class="mono">Отдел клеёв</p>
-          <a class="contact-phone" href="tel:+79503470196">+7&nbsp;950&nbsp;347-01-96</a>
-          <address>606002, Нижегородская обл., г.&nbsp;Дзержинск, ул.&nbsp;Красноармейская, д.&nbsp;15, литер&nbsp;А, офис&nbsp;22</address>
-          <a href="mailto:info@caspol.ru">info@caspol.ru</a>
-          <div class="actions">
-            <a class="btn" href="tel:+79503470196">Позвонить</a>
-            <a class="btn btn-quiet" href="docs/kaspur-3000-bazis-tds.pdf" download>Скачать TDS</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="footer dark small">
@@ -973,6 +1066,10 @@
           <a href="tel:+79503470196">+7&nbsp;950&nbsp;347-01-96</a>
           <p>606002, Нижегородская обл., г.&nbsp;Дзержинск, ул.&nbsp;Красноармейская, д.&nbsp;15, литер&nbsp;А, офис&nbsp;22</p>
           <p>Пн–Чт&nbsp;8:00–17:00, Пт&nbsp;8:00–16:00</p>
+          <div class="ft-messengers">
+            <a href="https://t.me/+79503470196" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://web.max.ru/151605660" target="_blank" rel="noopener">MAX</a>
+          </div>
         </div>
         <nav class="ft-col" aria-labelledby="ft-sections">
           <p class="ft-h mono" id="ft-sections">Разделы</p>
@@ -1032,10 +1129,19 @@
     }
 
     document.querySelectorAll('a[href="#order"]').forEach(link => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         showForm();
-        if (link.dataset.want) byId('w-' + link.dataset.want).checked = true;
+        const want = link.dataset.want;
+        const choice = want && byId('w-' + want);
+        if (choice) choice.checked = true;
         syncTechField();
+        if (want === 'sample' || want === 'tech') {
+          event.preventDefault();
+          if (location.hash !== '#order') history.pushState(null, '', '#order');
+          choice.focus({ preventScroll: true });
+          form.scrollIntoView({ block: 'start' });
+        }
       });
     });
     form.querySelector('.od-set').addEventListener('change', syncTechField);
