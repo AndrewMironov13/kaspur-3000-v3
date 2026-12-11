@@ -5,3 +5,6 @@
 Чтобы обновить сайт, отредактируй `index.html` или замени нужный файл в `img/` либо `docs/`. При замене PDF обнови его размер на кнопке в разделе характеристик. GitHub Pages публикует содержимое корня репозитория.
 
 Для рабочего домена обнови canonical и адреса в Open Graph и JSON-LD, затем убери `noindex, nofollow` из метатега robots
+
+## Выпуск для base.caspol.ru
+`scripts/release.sh [дата]` собирает `../Для разработчика/caspol-baza-<дата>.zip`: папка `site/` без демо-пометки noindex + `README.txt` (инструкция для хостинга Джино из `scripts/README-release.txt`). Демо на GitHub остаётся с noindex.
